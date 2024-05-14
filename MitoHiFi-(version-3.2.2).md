@@ -80,7 +80,6 @@ Output Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome
 
 Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi`
 
-In order to run the main mitohifi script, it requires a mitogenome in both FASTA and GenBank format. The following script will automatically search through NCBI to find your organism's mitogenome (if available and in the proper formats) or the most closely related one.
 1. Make directories to hold each of the 3 downsampled input fastas.
 ```
 mkdir dd_as111_30X
