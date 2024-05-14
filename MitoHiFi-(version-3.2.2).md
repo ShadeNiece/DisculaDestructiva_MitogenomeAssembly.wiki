@@ -146,9 +146,9 @@ sbatch 02_run_mitohifi.qsh
 > * more info about the genetic codes can be found [here](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi)
 * `-a`: animal, plant, or fungi
 
-**MitoHifi will produce a series of folders with the results. The main results will be in your working folder and they are:**
+**MitoHifi will produce a series of results folders. The main results will be in your working folder and they are:**
 
-* `final_mitogenome.fasta`: the final mitochondria circularized and rotated to start at tRNA-Phe
+* `final_mitogenome.fasta`: the final mitochondria circularized and rotated to start at tRNA-Phe (this will be the file you will want to use for filtering out mtDNA from your nuclear genome assembly)
 * `final_mitogenome.gb`: the final mitochondria annotated in GenBank format
 * `final_mitogenome.coverage.png`: the sequencing coverage throughout the final mitogenome
 * `final_mitogenome.annotation.png`: the predicted genes throughout the final mitogenome
