@@ -95,7 +95,8 @@ cp /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_GenomeAssembly/analysis/
 cp /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_GenomeAssembly/analysis/03_hifiasm/dd_as111_100X.fastq.gz /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_100X
 ```
 
-3. Run `findMitoReference.py`
+3. Run `mitohifi.py`
+
 Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi`
 ```
 nano 02_run_mitohifi.qsh
@@ -114,9 +115,9 @@ nano 02_run_mitohifi.qsh
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=lwy647@vols.utk.edu
 
-#hifi_reads=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_30X/$
-ref_mitogenome_fasta=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/Find$
-ref_mitogenome_gb=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMit$
+#hifi_reads=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_30X/dd_as111_30X.fastq.gz /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_50X/dd_as111_50X.fastq.gz /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_100X/dd_as111_100X.fastq.gz
+ref_mitogenome_fasta=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMitoReference_output/NC_073105.1.fasta
+ref_mitogenome_gb=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMitoReference_output/NC_073105.1.gb
 
 for dir in dd_as111*
 do
@@ -135,11 +136,27 @@ done
 ```
 
 ```
-sbatch 01_find_mito_reference.qsh
+sbatch 02_run_mitohifi.qsh
 ```
-* `--species`: the species for which you are needing to find a reference mitogenome
-* `--min_length`: minimum length of reference genomes to search
+* `-r`: hifi reads (you can also run mitohifi from mitochondrial contigs (`-c`))
+* `-f`: reference mitogenome in FASTA format
+* `-g`: reference mitogenome in GenBank format
+* `-t`: threads
+* `-o`: organism genetic code (for mitogenome annotation)
+> * you can find this code by going to [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) and searching your organism
+> * more info about the genetic codes can be found [here](https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi)
+* `-a`: animal, plant, or fungi
 
+**MitoHifi will produce a series of folders with the results. The main results will be in your working folder and they are:**
+
+* `final_mitogenome.fasta`: the final mitochondria circularized and rotated to start at tRNA-Phe
+* `final_mitogenome.gb`: the final mitochondria annotated in GenBank format
+* `final_mitogenome.coverage.png`: the sequencing coverage throughout the final mitogenome
+* `final_mitogenome.annotation.png`: the predicted genes throughout the final mitogenome
+* `contigs_annotations.png`: annotation plots for all potential contigs
+* `coverage_plot.png`: reads coverage plot of filtered reads mapped to all potential contigs
+* `contigs_stats.tsv`: containing the statistics of your assembled mitos such as the number of genes, size, whether it was circularized or not, if the sequence has frameshifts and etc...
+* `shared_genes.tsv`: show comparison of annotation between close-related mitogenome and all potential contigs assembled
 
 </details>
 </p>
