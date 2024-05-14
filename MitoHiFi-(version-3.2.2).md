@@ -34,7 +34,7 @@ MitoHiFi: error: the following arguments are required: -f, -g, -t
 
 Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi`
 
-In order to run the main mitohifi script, it requires a mitogenome in both FASTA and GenBank format. The following script will automatically search through NCBI to find your organism's mitogenome (if available and in the proper formats) or the most closely related one.
+In order to run the main mitohifi script, it requires a mitogenome reference in both FASTA and GenBank format. The following script will automatically search through NCBI to find your organism's mitogenome (if available and in the proper formats) or the most closely related one.
 1. Run `findMitoReference.py`
 ```
 nano 01_find_mito_reference.qsh
