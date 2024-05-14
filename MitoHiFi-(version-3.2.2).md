@@ -3,7 +3,7 @@
 * MitoHiFi was developed to assemble the mitogenomes for a wide range of species in the Darwin Tree of Life Project (DToL). This documentation below is for the mitogenome assembly of the ascomycete fungal pathogen of dogwoods, _Discula destructiva_.
 * A super helpful YouTube tutorial is avaialble [here](https://youtube.com/watch?v=1NWHC2zkRmg). I highly recommend watching (warning: it's ~2hrs total).
 
-<details><summary> Install MitoHiFi </summary>
+### <details><summary> Install MitoHiFi </summary>
 <p>
 
 Directory: `/lustre/isaac/proj/UTK0032/sniece/software/mitohifi`
@@ -29,7 +29,7 @@ MitoHiFi: error: the following arguments are required: -f, -g, -t
 </details>
 </p>
 
-<details><summary> Find Mitochondrial Reference </summary>
+### <details><summary> Find Mitochondrial Reference </summary>
 <p>
 
 Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi`
@@ -75,7 +75,7 @@ Output Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome
 </details>
 </p>
 
-<details><summary> Run MitoHiFi </summary>
+### <details><summary> Run MitoHiFi </summary>
 <p>
 
 Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi`
