@@ -1,0 +1,1 @@
+Welcome to the DisculaDestructiva_MitogenomeAssembly wiki!
