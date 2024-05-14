@@ -114,21 +114,21 @@ nano 02_run_mitohifi.qsh
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=lwy647@vols.utk.edu
 
-hifi_reads=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_30X/dd_as111_30X.fastq.gz /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_50X/dd_as111_50X.fastq.gz /lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_100X/dd_as111_100X.fastq.gz
-ref_mitogenome.fasta=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMitoReference_output/NC_073105.1.fasta
-ref_mitogenome.gb=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMitoReference_output/NC_073105.1.gb
+#hifi_reads=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/dd_as111_30X/$
+ref_mitogenome_fasta=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/Find$
+ref_mitogenome_gb=/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMit$
 
-for dir in as_111*
+for dir in dd_as111*
 do
     for file in *fastq.gz
     do
-        singularity exec /lustre/isaac/proj/UTK0032/sniece/software/mitohifi/mitohifi.sif \
+      	singularity exec /lustre/isaac/proj/UTK0032/sniece/software/mitohifi/mitohifi.sif \
             mitohifi.py \
                 -r $dir/$file \
-                -f $ref_mitogenome.fasta \
-                -g $ref_mitogenome.gb \
+                -f $ref_mitogenome_fasta \
+                -g $ref_mitogenome_gb \
                 -t 30 \
-                -o  1 \
+                -o 1 \
                 -a fungi
     done
 done
