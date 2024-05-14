@@ -68,5 +68,7 @@ sbatch 01_find_mito_reference.qsh
 * `--species`: the species for which you are needing to find a reference mitogenome
 * `--min_length`: minimum length of reference genomes to search
 
+A mitogenome for [Diaporthe sojae (NC_073105.1)](https://www.ncbi.nlm.nih.gov/nuccore/NC_073105.1) was identified with a length of 108,865 bp. Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome/mitoHiFi/FindMitoReference_output`
+
 </details>
 </p>
