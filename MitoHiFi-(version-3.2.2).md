@@ -66,7 +66,7 @@ singularity exec /lustre/isaac/proj/UTK0032/sniece/software/mitohifi/mitohifi.si
 sbatch 01_find_mito_reference.qsh
 ```
 * `--species`: the species for which you are needing to find a reference mitogenome
-* `--min_length`: minimum length of reference genomes to search
+* `--min_length`: minimum length of reference genomes to search (I search Diaporthales in NCBI Organelle and the range of mitogenome sizes was ~70kb-200kb, so I chose 50kb to be safe.)
 
 A mitogenome for [Diaporthe sojae (NC_073105.1)](https://www.ncbi.nlm.nih.gov/nuccore/NC_073105.1) was identified with a length of 108,865 bp. 
 
