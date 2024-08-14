@@ -157,5 +157,8 @@ sbatch 02_run_mitohifi.qsh
 * `contigs_stats.tsv`: containing the statistics of your assembled mitos such as the number of genes, size, whether it was circularized or not, if the sequence has frameshifts and etc...
 * `shared_genes.tsv`: show comparison of annotation between close-related mitogenome and all potential contigs assembled
 
+
+The results were not great-lots of fragmented contigs with little circularization of contigs. So I'm moving to OATK to see how that performs.
+
 </details>
 </p>
