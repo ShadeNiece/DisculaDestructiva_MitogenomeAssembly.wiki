@@ -6,7 +6,9 @@ Directory: `/lustre/isaac/proj/UTK0032/sniece/DisculaDestructiva_mtgenome`
 * OATK only supports HiFi and Nanopore duplex data. Nanopore simplex and Pacbio CLR are not supported. (as of 5/14/2024)
 * I'm constructing my own mtgenome assembly because there isn't really any related fungi to Discula destructiva that have fungal mtgenomes, so I'd rather construct my own to use for extracting potential mtDNA in the next step.
 
+***
 
+## Run OATK
 ```
 nano run_dd_mtgenome_oatk.qsh
 ```
@@ -168,3 +170,20 @@ diff dd_as111_50X_250Xsyncmer/*.mito.ctg.fasta dd_as111_30X_150Xsyncmer/*.mito.c
 ---
 > >ctg000001c	length=232813 wlength=77759542.0 nv=1 circular=true path=u3-
 ```
+
+## Mitogenome Annotations using GESeq2 via Chlorobox
+
+* website: `https://chlorobox.mpimp-golm.mpg.de/geseq.html`
+This website allows you to upload an assembly and perform annotations based on specified parameters, which are listed below.
+* Input assembly: `dd_100X_oatk.mito.ctg.fasta` with "circular box checked"
+* Sequence source: mitochondrial
+* Annotation revision: keep best annotations only
+* Protein search identity: 25
+* rRNA, tRNA, DNA search identity: 85
+* Annotate: check boxes for CDS, tRNA, rRNA
+* Both options checked for "ignore genes annotated as locus tag" & "ignore genes annotated as ORFs"
+* tRNAscan-SE v2.0.7: sequence source = organelle tRNAs, genetic code = universal, cut-off score for reporting tRNAs = 15
+* BLAT reference sequences: 3rd party references = Chrysoporthe austroafricana, Chrysoporthe cubensis, Chrysoporthe deuterocubensis
+
+<img width="629" alt="image" src="https://github.com/user-attachments/assets/62314728-6ee7-4097-812f-7126804eeb1e">
+
